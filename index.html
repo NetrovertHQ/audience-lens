@@ -149,7 +149,7 @@ section{padding:64px 0}
 .tag{font-size:.72rem;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:rgba(139,92,246,.16);color:var(--violet2)}
 .tag.platform{background:rgba(255,122,26,.14);color:var(--orange2)}
 .evidence{color:var(--muted);font-size:.93rem}
-.evidence::before{content:"Evidence · ";color:var(--faint);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.evidence::before{content:"⚡ ";color:var(--faint);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
 .score-box{text-align:center}
 .score-box b{font-family:Sora,sans-serif;font-size:1.55rem;display:block;line-height:1;color:var(--orange2)}
 .score-box span{font-size:.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
@@ -253,6 +253,33 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
   .card{padding:19px}
   .nav .btn{margin-left:auto;padding:10px 14px}
 }
+
+/* Visual v3 */
+h1{font-size:clamp(3rem,7vw,5.2rem)}
+.lede{font-size:1.3rem;font-weight:700;color:var(--text)}
+.bubble{position:absolute;border-radius:50%;opacity:.85;animation:drift 5s ease-in-out infinite alternate;box-shadow:0 0 14px currentColor}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(6px,-10px)}}
+.node{z-index:2}.lens-core{z-index:2;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 10px rgba(139,92,246,.14),0 18px 44px rgba(139,92,246,.45)}50%{box-shadow:0 0 0 22px rgba(255,122,26,.12),0 18px 54px rgba(255,122,26,.4)}}
+.donut{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;margin:4px auto}
+.donut i{width:74px;height:74px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal;font-family:Sora,sans-serif;font-weight:800;font-size:1.25rem}
+.seg-card{text-align:center;align-items:center}
+.seg-card .count{font-size:2.6rem}
+.spark{width:100%;height:34px}
+.timeline{width:100%;height:64px;margin-top:14px}
+.kpi b{font-size:2.4rem}
+.minibars{display:flex;gap:3px;align-items:flex-end;height:26px;margin-top:10px}
+.minibars i{flex:1;border-radius:3px;background:linear-gradient(180deg,var(--orange2),var(--violet))}
+.score-ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-inline:auto}
+.score-ring i{width:48px;height:48px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-style:normal;font-family:Sora,sans-serif;font-weight:800;color:var(--orange2);font-size:1.15rem}
+.orb-wrap{display:grid;place-items:center;padding:6px 0 14px}
+.orb-wrap svg{max-width:100%;height:auto}
+.flow{stroke-dasharray:5 6;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.guard{text-align:center}.guard .ico{margin-inline:auto;width:64px;height:64px;border-radius:20px}
+.guard h3{font-size:1.2rem}
+.sec-head h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.brief h3{font-size:1.6rem}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none !important}
@@ -287,12 +314,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
       <div>
         <span class="eyebrow"><span class="dot"></span> Your agent · MCP</span>
         <h1>Know who engaged.<br><span class="grad">Know who to pitch.</span></h1>
-        <p class="lede">Who engaged. What they do. <strong>Who to pitch.</strong> Summary every 12 hours.</p>
+        <p class="lede">12-hour brief. 🎯</p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#dashboard">Today’s brief</a>
-          <a class="btn btn-ghost" href="#pitch">Pitch 10</a>
+          <a class="btn btn-primary" href="#dashboard">Brief ↓</a>
+          <a class="btn btn-ghost" href="#pitch">Pitch 10 🎯</a>
         </div>
-<p class="hero-note"><span>No auto-DMs</span></p>
+
       </div>
 
       <div class="lens-card" aria-label="Demo audience lens visualisation">
@@ -337,17 +364,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
         <article class="card brief">
           <span class="date">Brief</span>
           <h3 id="briefHeadline">AI founders growing fastest.</h3>
+          <svg class="timeline" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="tlg" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+            <path d="M0 52 L40 46 L70 54 L105 30 L135 40 L170 18 L205 34 L240 12 L275 28 L310 8 L345 22 L400 14 L400 64 L0 64 Z" fill="url(#tlg)" opacity=".28"/>
+            <path d="M0 52 L40 46 L70 54 L105 30 L135 40 L170 18 L205 34 L240 12 L275 28 L310 8 L345 22 L400 14" fill="none" stroke="url(#tlg)" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="310" cy="8" r="5" fill="#ffb020"/><circle cx="240" cy="12" r="4" fill="#a78bfa"/><circle cx="170" cy="18" r="4" fill="#a78bfa"/>
+          </svg>
           <ul>
-            <li><span class="num">1</span><p><b>Maya Chen</b> — hiring. Score 94.</p></li>
-            <li><span class="num">2</span><p><b>Creator leads +38%.</b></p></li>
-            <li><span class="num">3</span><p><b>Fintech:</b> senior, quiet.</p></li>
+            <li><span class="num">1</span><p><b>Maya · 94</b> hiring</p></li>
+            <li><span class="num">2</span><p><b>Creator leads ▲38%</b></p></li>
+            <li><span class="num">3</span><p><b>Fintech</b> senior · quiet</p></li>
           </ul>
         </article>
 
         <div class="kpis">
-          <div class="kpi"><b id="kpiEngaged">1,284</b><span>Engaged</span><br><span class="delta">▲ 21%</span></div>
-          <div class="kpi"><b>47</b><span>Buyers</span><br><span class="delta">▲ 9 today</span></div>
-          <div class="kpi"><b>312</b><span>New</span><br><span class="delta">▲ 64</span></div>
+          <div class="kpi"><b id="kpiEngaged">1,284</b><span>Engaged</span><br><span class="delta">▲ 21%</span><div class="minibars" aria-hidden="true"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:100%"></i></div></div>
+          <div class="kpi"><b>47</b><span>Buyers</span><br><span class="delta">▲ 9 today</span><div class="minibars" aria-hidden="true"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:100%"></i></div></div>
+          <div class="kpi"><b>312</b><span>New</span><br><span class="delta">▲ 64</span><div class="minibars" aria-hidden="true"><i style="height:35%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:100%"></i></div></div>
           <div class="kpi"><b>10</b><span>Pitch today</span><br><span class="delta">By evidence</span></div>
         </div>
       </div>
@@ -400,13 +433,23 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
             <h3 style="font-size:1.2rem">Socials</h3>
             <span class="connect-count" id="connectCount">3/6 · demo</span>
           </div>
-          <p style="color:var(--muted);font-size:.93rem;margin:8px 0 8px">Read-only. Demo.</p>
+          
           <div id="socialList"></div>
         </article>
 
         <article class="card">
           <h3 style="font-size:1.2rem;margin-bottom:8px">Your agent</h3>
-          <p style="color:var(--muted);font-size:.93rem;margin-bottom:18px">MCP config. Sending stays with you.</p>
+          <div class="orb-wrap" aria-hidden="true"><svg width="340" height="150" viewBox="0 0 340 150">
+<path class="flow" d="M70 30 C130 30 130 62 158 68" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+<path class="flow" d="M70 120 C130 120 130 88 158 82" fill="none" stroke="#ff7a1a" stroke-width="2.5"/>
+<path class="flow" d="M196 75 L262 75" fill="none" stroke="#34d399" stroke-width="2.5"/>
+<circle cx="52" cy="30" r="24" fill="#17142a" stroke="#8b5cf6" stroke-width="2"/><text x="52" y="37" text-anchor="middle" font-size="19">🤖</text>
+<circle cx="52" cy="120" r="24" fill="#17142a" stroke="#ff7a1a" stroke-width="2"/><text x="52" y="127" text-anchor="middle" font-size="19">📱</text>
+<circle cx="177" cy="75" r="30" fill="url(#tlg)"/><text x="177" y="84" text-anchor="middle" font-size="24">◎</text>
+<circle cx="292" cy="75" r="26" fill="#17142a" stroke="#34d399" stroke-width="2"/><text x="292" y="82" text-anchor="middle" font-size="20">🎯</text>
+<text x="52" y="70" text-anchor="middle" fill="#a79fc0" font-size="11" font-weight="700">agent</text>
+<text x="292" y="118" text-anchor="middle" fill="#a79fc0" font-size="11" font-weight="700">pitch 10</text>
+</svg></div>
 
           <label class="field"><span>Agent</span>
             <select id="agentSelect">
@@ -444,7 +487,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
       <div class="grid-2">
         <article class="card">
           <h3 style="font-size:1.35rem;margin-bottom:10px">Import CSV</h3>
-          <p style="color:var(--muted);margin-bottom:18px"><span class="mono" style="color:var(--text)">name, role, platform, signal</span> · local only.</p>
+          <p style="color:var(--muted);margin-bottom:18px"><span class="mono" style="color:var(--text)">name, role, platform, signal</span></p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
             <label class="btn btn-primary" for="csvFile" style="min-height:48px">Choose CSV</label>
             <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
@@ -494,16 +537,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
   <section id="compare" style="padding-top:8px">
     <div class="wrap">
       <div class="sec-head">
-<h2>Not a scheduler</h2>
+<h2>◎ vs 🗓</h2>
       </div>
       <div class="compare" role="table" aria-label="Audience Lens compared with social schedulers">
         <div class="compare-row head" role="row"><div role="columnheader"></div><div role="columnheader">Lens</div><div role="columnheader">Schedulers</div></div>
-        <div class="compare-row" role="row"><div>Posts</div><div class="us">Plan + approve</div><div class="them"><span class="yes">✓</span></div></div>
-        <div class="compare-row" role="row"><div>Who engaged</div><div class="us"><span class="yes">✓</span> Named</div><div class="them"><span class="no">✕</span> Counts</div></div>
-        <div class="compare-row" role="row"><div>Segments</div><div class="us"><span class="yes">✓</span></div><div class="them"><span class="no">✕</span></div></div>
-        <div class="compare-row" role="row"><div>Pitch list</div><div class="us"><span class="yes">✓</span> Evidence</div><div class="them"><span class="no">✕</span></div></div>
-        <div class="compare-row" role="row"><div>Your agent (MCP)</div><div class="us"><span class="yes">✓</span></div><div class="them"><span class="no">✕</span></div></div>
-        <div class="compare-row" role="row"><div>Auto-DMs</div><div class="us"><span class="no">✕</span> Never</div><div class="them">Often</div></div>
+        <div class="compare-row" role="row"><div>📝 Posts</div><div class="us">Plan + approve</div><div class="them"><span class="yes">✓</span></div></div>
+        <div class="compare-row" role="row"><div>👥 Who</div><div class="us"><span class="yes">✓</span> Named</div><div class="them"><span class="no">✕</span> Counts</div></div>
+        <div class="compare-row" role="row"><div>🧩 Segments</div><div class="us"><span class="yes">✓</span></div><div class="them"><span class="no">✕</span></div></div>
+        <div class="compare-row" role="row"><div>🎯 Pitch</div><div class="us"><span class="yes">✓</span> Evidence</div><div class="them"><span class="no">✕</span></div></div>
+        <div class="compare-row" role="row"><div>🤖 Agent</div><div class="us"><span class="yes">✓</span></div><div class="them"><span class="no">✕</span></div></div>
+        <div class="compare-row" role="row"><div>🚫 Auto-DM</div><div class="us"><span class="no">✕</span> Never</div><div class="them">Often</div></div>
       </div>
     </div>
   </section>
@@ -514,20 +557,20 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
       <div class="guard-grid">
         <article class="card guard">
           <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>No auto-DMs</h3><p>You approve. You send.</p>
+          <h3>No auto-DMs</h3>
         </article>
         <article class="card guard">
           <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <h3>Private</h3><p>Read-only. Local CSV.</p>
+          <h3>Private</h3>
         </article>
         <article class="card guard">
           <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5M11 8.5v5"/></svg></div>
-          <h3>Evidence</h3><p>Every score shows why.</p>
+          <h3>Evidence</h3>
         </article>
       </div>
 
       <div class="cta-band" style="margin-top:56px">
-        <h2>Your next client engaged already.</h2>
+        <h2>They engaged. 🎯</h2>
         <a class="btn btn-primary" href="#connect" style="padding:15px 28px;font-size:1rem">Connect</a>
       </div>
     </div>
@@ -537,7 +580,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
 <footer>
   <div class="wrap footer-in">
     <span><b style="color:var(--muted)">Audience Lens</b></span>
-    <span>Demo data.</span>
+    <span>Demo</span>
   </div>
 </footer>
 
@@ -555,20 +598,34 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
   function initials(name){return name.split(/\s+/).map(function(w){return w[0]||"";}).slice(0,2).join("").toUpperCase();}
 
+  /* ---------- Bubble cluster (hero) ---------- */
+  (function(){
+    var stage=document.querySelector(".lens-stage");if(!stage)return;
+    var cols=["#8b5cf6","#ff7a1a","#22d3ee","#f472b6"];
+    var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+    for(var i=0;i<34;i++){
+      var d=document.createElement("span");d.className="bubble";
+      var c=cols[i%4],sz=5+rnd()*13;
+      d.style.cssText="left:"+(4+rnd()*92)+"%;top:"+(4+rnd()*90)+"%;width:"+sz+"px;height:"+sz+"px;background:"+c+";color:"+c+";animation-delay:"+(rnd()*3)+"s";
+      stage.appendChild(d);
+    }
+  })();
+
   /* ---------- Segments ---------- */
   var segments=[
-    {name:"AI founders",count:486,share:38,delta:"+24%",color:"linear-gradient(90deg,#8b5cf6,#a78bfa)",desc:"Agents, dev tools, launches.",signal:"Signal: <b>distribution replies</b>"},
-    {name:"Creator-program leads",count:214,share:17,delta:"+38%",color:"linear-gradient(90deg,#ff7a1a,#ffb020)",desc:"Creator programs, real budgets.",signal:"Signal: <b>saves + follows</b>"},
-    {name:"Fintech marketers",count:168,share:13,delta:"+9%",color:"linear-gradient(90deg,#0e7490,#22d3ee)",desc:"Payments. Fewer, senior.",signal:"Signal: <b>profile views</b>"},
-    {name:"Creators / peers",count:416,share:32,delta:"+12%",color:"linear-gradient(90deg,#be185d,#f472b6)",desc:"Comment, duet, amplify.",signal:"Signal: <b>repeat comments</b>"}
+    {name:"AI founders",count:486,share:38,delta:"+24%",hex:"#8b5cf6",icon:"🤖 LinkedIn",spark:[8,12,10,18,22,28],desc:"Agents, dev tools, launches.",signal:"Signal: <b>distribution replies</b>"},
+    {name:"Creator-program leads",count:214,share:17,delta:"+38%",hex:"#ff7a1a",icon:"🎬 X · IG",spark:[6,10,16,14,24,30],desc:"Creator programs, real budgets.",signal:"Signal: <b>saves + follows</b>"},
+    {name:"Fintech marketers",count:168,share:13,delta:"+9%",hex:"#22d3ee",icon:"💳 LinkedIn",spark:[14,13,16,15,19,21],desc:"Payments. Fewer, senior.",signal:"Signal: <b>profile views</b>"},
+    {name:"Creators / peers",count:416,share:32,delta:"+12%",hex:"#f472b6",icon:"✨ TikTok",spark:[10,15,12,18,17,23],desc:"Comment, duet, amplify.",signal:"Signal: <b>repeat comments</b>"}
   ];
   var segGrid=document.getElementById("segmentGrid");
   segGrid.innerHTML=segments.map(function(s){
+    var pts=s.spark.map(function(v,i){return (i*28)+','+(32-v);}).join(' ');
     return '<article class="card seg-card"><h3>'+esc(s.name)+'</h3>'+
+      '<div class="donut" style="background:conic-gradient('+s.hex+' '+(s.share*3.6)+'deg,rgba(255,255,255,.07) 0)"><i>'+s.share+'%</i></div>'+
       '<div class="count">'+s.count.toLocaleString()+'</div>'+
-      '<div class="bar" aria-hidden="true"><i data-w="'+s.share+'" style="background:'+s.color+'"></i></div>'+
-      '<div class="seg-meta"><span>'+s.share+'%</span><span class="up">▲ '+esc(s.delta)+'</span></div>'+
-      '<p>'+esc(s.desc)+'</p><p class="signal">'+s.signal+'</p></article>';
+      '<svg class="spark" viewBox="0 0 140 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+s.hex+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>'+
+      '<div class="seg-meta"><span>'+esc(s.icon)+'</span><span class="up">▲ '+esc(s.delta)+'</span></div></article>';
   }).join("");
   requestAnimationFrame(function(){
     setTimeout(function(){
@@ -614,7 +671,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);f
           '<div class="who"><b>'+esc(p.name)+'</b><span>'+esc(p.role)+'</span>'+
             '<div class="tags"><span class="tag">'+esc(p.segment)+'</span><span class="tag platform">'+esc(p.platform)+'</span></div></div>'+
           '<p class="evidence">'+esc(p.evidence)+'</p>'+
-          '<div class="score-box"><b>'+p.score+'</b><span>Score</span><div class="score-bar"><i style="width:'+p.score+'%"></i></div></div>'+
+          '<div class="score-box"><div class="score-ring" style="background:conic-gradient(#ffb020 '+(p.score*3.6)+'deg,rgba(255,255,255,.08) 0)"><i>'+p.score+'</i></div></div>'+
           '<button type="button" class="btn btn-ghost btn-small draft-btn" data-draft="'+idx+'">Draft</button>'+
         '</article>';
       }).join("");
