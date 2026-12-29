@@ -1,7 +1,7 @@
 # Audience Lens
 
-Know who engaged. Know who to pitch.
+Who engaged. Who to pitch.
 
-Audience Lens scans who follows and engages you across social platforms, segments them by niche and intent, and ranks who to pitch next. Bring your own AI agent via MCP; summaries every 12 hours for individuals and businesses.
+Connect socials + your agent (MCP). 12-hour summary.
 
-MVP preview: open `index.html` or the deployed preview link.
+Open `index.html`.
