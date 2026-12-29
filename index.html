@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Audience Lens shows creators who engaged, segments them by niche and intent, and ranks who to pitch next. Bring your own AI agent via MCP.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Audience Lens — Know who engaged. Know who to pitch.">
+<meta property="og:description" content="People, not posts. Scan your social audience, segment by niche and intent, and get an evidence-backed pitch list. Bring your own AI agent via MCP.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audience Lens — Know who engaged. Know who to pitch.">
+<meta name="twitter:description" content="People, not posts. Segment who engaged and rank who to pitch next, with your own AI agent.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='28' cy='28' r='18' fill='none' stroke='%238b5cf6' stroke-width='7'/%3E%3Cpath d='M42 42 L58 58' stroke='%23ff7a1a' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Audience Lens — Know who engaged. Know who to pitch.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08070d; --bg2:#0d0b16; --panel:#12101e; --panel2:#17142a; --line:rgba(255,255,255,.09);
+  --text:#f5f2ff; --muted:#a79fc0; --faint:#7c7596;
+  --violet:#8b5cf6; --violet2:#a78bfa; --orange:#ff7a1a; --orange2:#ffb020;
+  --green:#34d399; --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(720px 460px at 12% -6%,rgba(139,92,246,.28),transparent 62%),
+  radial-gradient(640px 420px at 96% 4%,rgba(255,122,26,.16),transparent 60%),
+  radial-gradient(900px 600px at 50% 115%,rgba(139,92,246,.14),transparent 65%);z-index:0}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange2);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(8,7,13,.78);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:800;font-size:1.05rem;text-decoration:none;white-space:nowrap}
+.brand-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--violet),#5b21b6);display:grid;place-items:center;flex:none}
+.brand-mark svg{display:block}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:12px 20px;font-weight:800;font-size:.95rem;text-decoration:none;transition:transform .15s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(92deg,var(--violet),#7c3aed 55%,var(--orange));color:#fff;box-shadow:0 12px 32px rgba(139,92,246,.35)}
+.btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
+.btn-small{padding:9px 14px;border-radius:11px;font-size:.88rem}
+.nav .btn{margin-left:8px}
+
+/* Hero */
+.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(167,139,250,.4);background:rgba(139,92,246,.12);color:var(--violet2);border-radius:999px;padding:6px 14px;font-size:.82rem;font-weight:700}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+h1{font-size:clamp(2.5rem,5.6vw,4.1rem);font-weight:800;margin:22px 0 18px}
+h1 .grad{background:linear-gradient(92deg,var(--violet2),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:1.14rem;color:var(--muted);max-width:34rem}
+.lede strong{color:var(--text)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 18px}
+.hero-note{color:var(--faint);font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px 18px}
+.hero-note span::before{content:"✓ ";color:var(--green);font-weight:800}
+
+/* Lens visual */
+.lens-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.lens-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.lens-head .t{font-weight:800;font-family:Sora,sans-serif}
+.demo-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--orange2);border:1px solid rgba(255,176,32,.45);background:rgba(255,122,26,.1);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.lens-stage{position:relative;aspect-ratio:1/.82}
+.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(167,139,250,.35)}
+.ring.r1{width:38%;aspect-ratio:1}
+.ring.r2{width:64%;aspect-ratio:1;border-color:rgba(167,139,250,.22)}
+.ring.r3{width:90%;aspect-ratio:1;border-color:rgba(255,255,255,.08);border-style:dashed}
+.lens-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4b5fd,var(--violet) 55%,#4c1d95);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 10px rgba(139,92,246,.14),0 18px 44px rgba(139,92,246,.45)}
+.lens-core b{font-family:Sora,sans-serif;font-size:1.35rem;line-height:1;display:block}
+.lens-core small{font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:#e9e2ff}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:rgba(18,16,30,.92);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:.78rem;font-weight:700;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.66rem;font-weight:800;color:#fff;flex:none}
+.node .score{color:var(--orange2);font-family:"IBM Plex Mono",monospace;font-size:.74rem}
+.lens-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.lens-foot div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px}
+.lens-foot b{font-family:Sora,sans-serif;font-size:1.15rem;display:block}
+.lens-foot span{color:var(--muted);font-size:.78rem;line-height:1.35;display:block}
+
+/* Sections */
+section{padding:64px 0}
+.sec-head{max-width:44rem;margin-bottom:34px}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;margin-bottom:12px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange2);font-weight:600;display:block;margin-bottom:12px}
+.card{background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* Dashboard */
+.dash-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:20px}
+.dash-top h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+.dash-top .spacer{flex:1}
+.scan-status{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted)}
+.scan-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:14px 0 4px;display:none}
+.scan-bar.on{display:block}
+.scan-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--orange));transition:width .5s ease}
+.brief{border-color:rgba(255,176,32,.35);background:linear-gradient(150deg,rgba(255,122,26,.12),var(--panel) 55%)}
+.brief h3{font-size:1.25rem;margin-bottom:6px}
+.brief .date{color:var(--orange2);font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.brief ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.brief li{display:flex;gap:12px;color:var(--muted)}
+.brief li b{color:var(--text)}
+.brief .num{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(139,92,246,.2);color:var(--violet2);display:grid;place-items:center;font-weight:800;font-size:.82rem;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.kpi b{font-family:Sora,sans-serif;font-size:1.9rem;display:block;line-height:1.1}
+.kpi span{color:var(--muted);font-size:.88rem}
+.kpi .delta{color:var(--green);font-weight:800;font-size:.84rem}
+
+/* Segments */
+.seg-card{display:flex;flex-direction:column;gap:10px}
+.seg-card h3{font-size:1.08rem}
+.seg-card .count{font-family:Sora,sans-serif;font-size:2rem;font-weight:800;line-height:1}
+.seg-card .count small{font-size:.85rem;color:var(--muted);font-family:Manrope,sans-serif;font-weight:600}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.seg-meta{display:flex;justify-content:space-between;font-size:.84rem;color:var(--muted)}
+.seg-meta .up{color:var(--green);font-weight:800}
+.seg-card p{color:var(--muted);font-size:.92rem}
+.seg-card .signal{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--muted)}
+.seg-card .signal b{color:var(--text)}
+
+/* Pitch list */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem;min-height:44px}
+.chip[aria-pressed="true"]{background:linear-gradient(92deg,var(--violet),#7c3aed);color:#fff;border-color:transparent}
+.pitch-list{display:grid;gap:12px}
+.pitch{display:grid;grid-template-columns:52px 1.25fr 1.6fr 92px auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.pitch:hover{border-color:rgba(167,139,250,.45)}
+.pitch .avatar{width:52px;height:52px;font-size:.95rem}
+.pitch .who b{font-family:Sora,sans-serif;display:block}
+.pitch .who span{color:var(--muted);font-size:.88rem;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{font-size:.72rem;font-weight:800;letter-spacing:.03em;padding:3px 9px;border-radius:999px;background:rgba(139,92,246,.16);color:var(--violet2)}
+.tag.platform{background:rgba(255,122,26,.14);color:var(--orange2)}
+.evidence{color:var(--muted);font-size:.93rem}
+.evidence::before{content:"Evidence · ";color:var(--faint);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.score-box{text-align:center}
+.score-box b{font-family:Sora,sans-serif;font-size:1.55rem;display:block;line-height:1;color:var(--orange2)}
+.score-box span{font-size:.7rem;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}
+.score-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}
+.score-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--orange))}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--muted)}
+.draft-panel{display:none;border-color:rgba(167,139,250,.45)}
+.draft-panel.on{display:block;position:fixed;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow-y:auto;background:linear-gradient(165deg,#1d1933,var(--panel));box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 100vmax rgba(4,3,8,.72)}
+.draft-panel textarea{width:100%;min-height:130px;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:14px;resize:vertical}
+.draft-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.draft-actions .note{color:var(--faint);font-size:.86rem}
+
+/* Connect */
+.social-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.social-row:last-child{border-bottom:0}
+.social-ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:800;color:#fff;flex:none;font-size:.95rem}
+.social-row .grow{flex:1;min-width:0}
+.social-row b{display:block}
+.social-row span{color:var(--muted);font-size:.87rem}
+.switch{position:relative;width:56px;height:36px;flex:none;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);padding:0;min-height:36px}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#cfc9e6;transition:left .18s ease,background .18s ease}
+.switch[aria-checked="true"]{background:linear-gradient(92deg,var(--violet),var(--orange));border-color:transparent}
+.switch[aria-checked="true"]::after{left:24px;background:#fff}
+label.field{display:block;font-weight:700;font-size:.9rem;margin-bottom:14px}
+label.field span{display:block;margin-bottom:7px}
+input[type="text"],input[type="date"],select,textarea.paste{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:13px;color:var(--text);padding:12px 14px;min-height:48px}
+select option{background:var(--panel2)}
+.scope-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.scope{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:10px 15px;font-weight:700;font-size:.88rem}
+.scope[aria-pressed="true"]{background:rgba(52,211,153,.14);color:var(--green);border-color:rgba(52,211,153,.5)}
+.scope.locked{opacity:.75}
+pre.config{background:#06050b;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;font-family:"IBM Plex Mono",monospace;font-size:.8rem;line-height:1.6;color:#c9f7e3;margin:16px 0 0;white-space:pre-wrap;word-break:break-word}
+.connect-count{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted)}
+
+/* CSV + planner */
+textarea.paste{min-height:110px;resize:vertical;font-family:"IBM Plex Mono",monospace;font-size:.82rem}
+.import-results{margin-top:16px;display:grid;gap:8px}
+.import-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:13px;padding:11px 14px;font-size:.9rem}
+.import-row b{font-family:Sora,sans-serif}
+.import-row span{color:var(--muted)}
+.plan-form{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px;margin-bottom:16px}
+.plan-list{display:grid;gap:10px}
+.plan-item{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:15px;padding:14px 16px}
+.plan-item .grow{flex:1;min-width:0}
+.plan-item b{display:block}
+.plan-item span{color:var(--muted);font-size:.86rem}
+.status-btn{border-radius:999px;border:1px solid rgba(255,176,32,.5);background:rgba(255,122,26,.12);color:var(--orange2);font-weight:800;font-size:.8rem;padding:8px 13px;white-space:nowrap}
+.status-btn.ready{border-color:rgba(167,139,250,.55);background:rgba(139,92,246,.15);color:var(--violet2)}
+.status-btn.approved{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.13);color:var(--green)}
+.remove-btn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:11px;width:44px;height:44px;font-size:1.05rem;flex:none}
+.remove-btn:hover{color:#fda4af;border-color:rgba(253,164,175,.5)}
+
+/* Compare */
+.compare{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.compare-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;background:var(--panel)}
+.compare-row>div{padding:16px 18px;border-bottom:1px solid var(--line)}
+.compare-row:last-child>div{border-bottom:0}
+.compare-row.head{background:var(--panel2);font-family:Sora,sans-serif;font-weight:800}
+.compare-row .us{color:var(--text);font-weight:700;background:rgba(139,92,246,.09)}
+.compare-row .them{color:var(--muted)}
+.yes{color:var(--green);font-weight:800}
+.no{color:#fda4af;font-weight:800}
+
+/* Guardrails */
+.guard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guard h3{font-size:1.05rem;margin-bottom:8px}
+.guard p{color:var(--muted);font-size:.94rem}
+.guard .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(139,92,246,.16);margin-bottom:14px}
+.cta-band{text-align:center;background:linear-gradient(140deg,rgba(139,92,246,.25),rgba(255,122,26,.16)),var(--panel);border:1px solid rgba(167,139,250,.4);border-radius:28px;padding:52px 28px}
+.cta-band h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:14px}
+.cta-band p{color:var(--muted);max-width:36rem;margin:0 auto 26px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);font-size:.9rem}
+.footer-in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#1d1933;border:1px solid rgba(167,139,250,.55);color:var(--text);border-radius:14px;padding:13px 20px;font-weight:700;z-index:90;opacity:0;transition:transform .3s ease,opacity .3s ease;box-shadow:0 18px 44px rgba(0,0,0,.55);max-width:calc(100vw - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:980px){
+  .hero-grid,.grid-2{grid-template-columns:1fr}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .guard-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .pitch{grid-template-columns:52px 1fr 76px}
+  .pitch .evidence{grid-column:2/4}
+  .pitch .draft-btn{grid-column:2/4;justify-self:start}
+  .plan-form{grid-template-columns:1fr 1fr}
+  .plan-form .btn{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .hero{padding:44px 0 36px}
+  section{padding:44px 0}
+  .grid-4,.kpis{grid-template-columns:1fr}
+  .lens-foot{grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .lens-foot div{padding:9px}
+  .lens-foot b{font-size:1rem}
+  .node{font-size:.7rem;padding-right:9px}
+  .node .avatar{width:23px;height:23px}
+  .compare-row{grid-template-columns:1.2fr 1fr 1fr}
+  .compare-row>div{padding:12px 11px;font-size:.86rem}
+  .plan-form{grid-template-columns:1fr}
+  .card{padding:19px}
+  .nav .btn{margin-left:auto;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Audience Lens home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 64 64"><circle cx="27" cy="27" r="17" fill="none" stroke="#fff" stroke-width="8"/><path d="M41 41 L57 57" stroke="#ffb020" stroke-width="9" stroke-linecap="round"/></svg>
+      </span>
+      Audience&nbsp;Lens
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#segments">Segments</a>
+      <a href="#pitch">Pitch list</a>
+      <a href="#connect">Connect</a>
+      <a href="#planner">Planner</a>
+    </nav>
+    <a class="btn btn-primary btn-small" href="#connect">Connect agent</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Bring your own AI agent · MCP native</span>
+        <h1>Know who engaged.<br><span class="grad">Know who to pitch.</span></h1>
+        <p class="lede">Schedulers tell you what you posted. <strong>Audience Lens tells you who showed up</strong> — the founders, partnership leads and marketers engaging with your work, segmented by niche and intent, ranked with evidence.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#dashboard">See today’s brief</a>
+          <a class="btn btn-ghost" href="#pitch">Pitch these 10</a>
+        </div>
+        <p class="hero-note">
+          <span>People, not posts</span>
+          <span>Evidence-backed scores</span>
+          <span>No auto-DMs, ever</span>
+        </p>
+      </div>
+
+      <div class="lens-card" aria-label="Demo audience lens visualisation">
+        <div class="lens-head">
+          <span class="t">Your audience, in focus</span>
+          <span class="demo-tag">Demo data</span>
+        </div>
+        <div class="lens-stage" aria-hidden="true">
+          <div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>
+          <div class="lens-core"><div><b>1,284</b><small>engaged<br>this week</small></div></div>
+          <div class="node" style="left:22%;top:16%"><span class="avatar" style="background:#7c3aed">MC</span>Maya · AI founder<span class="score">94</span></div>
+          <div class="node" style="left:80%;top:24%"><span class="avatar" style="background:#ea580c">JB</span>Jonas · Partnerships<span class="score">91</span></div>
+          <div class="node" style="left:16%;top:76%"><span class="avatar" style="background:#0e7490">PN</span>Priya · Fintech<span class="score">89</span></div>
+          <div class="node" style="left:82%;top:80%"><span class="avatar" style="background:#be185d">AB</span>Aisha · Creator<span class="score">82</span></div>
+        </div>
+        <div class="lens-foot">
+          <div><b>312</b><span>new connections scanned</span></div>
+          <div><b>47</b><span>buyers identified</span></div>
+          <div><b>10</b><span>worth pitching today</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+    <div class="wrap">
+      <div class="dash-top">
+        <div>
+          <span class="kicker">Demo dashboard</span>
+          <h2>Today, through the lens</h2>
+        </div>
+        <span class="demo-tag">Labelled demo data</span>
+        <div class="spacer"></div>
+        <span class="scan-status" id="scanStatus">Last scan · today 08:12 · 6 platforms</span>
+        <button class="btn btn-primary" id="runScan" type="button">Run scan</button>
+      </div>
+      <div class="scan-bar" id="scanBar" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="scan-fill" id="scanFill"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:20px">
+        <article class="card brief">
+          <span class="date">Today’s brief</span>
+          <h3 id="briefHeadline">AI founders are your fastest-growing audience — and 3 of them engaged twice this week.</h3>
+          <ul>
+            <li><span class="num">1</span><p><b>Pitch Maya Chen first.</b> She commented on your launch-film post and her team is hiring a creator lead. Score 94, strongest signal today.</p></li>
+            <li><span class="num">2</span><p><b>Creator-program leads spiked +38%.</b> Your UGC tutorial pulled in partnership managers from 4 platforms. Post the follow-up while it is warm.</p></li>
+            <li><span class="num">3</span><p><b>Fintech is quiet but senior.</b> Fewer engagements, higher titles. Two heads of growth connected after your remittance thread.</p></li>
+          </ul>
+        </article>
+
+        <div class="kpis">
+          <div class="kpi"><b id="kpiEngaged">1,284</b><span>People engaged this week</span><br><span class="delta">▲ 21% vs last week</span></div>
+          <div class="kpi"><b>47</b><span>Buyers identified in your audience</span><br><span class="delta">▲ 9 new today</span></div>
+          <div class="kpi"><b>312</b><span>New connections &amp; followers scanned</span><br><span class="delta">▲ 64 since yesterday</span></div>
+          <div class="kpi"><b>10</b><span>People worth pitching today</span><br><span class="delta">Ranked by evidence</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEGMENTS -->
+  <section id="segments" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Audience segments</span>
+        <h2>Not “followers”. Niches, roles, intent.</h2>
+        <p>Your agent reads bios, roles and engagement patterns, then groups people into segments you can actually act on. Demo data below.</p>
+      </div>
+      <div class="grid-4" id="segmentGrid"></div>
+    </div>
+  </section>
+
+  <!-- PITCH LIST -->
+  <section id="pitch" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Pitch these 10</span>
+        <h2>The shortlist, with receipts.</h2>
+        <p>Every score is backed by a visible signal — a comment, a save, a profile view, a hiring post. No black-box numbers. Filter by segment, then draft a pitch for your approval.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter pitch list by segment" id="pitchFilters"></div>
+      <div class="pitch-list" id="pitchList"></div>
+      <p class="mono" id="pitchCount" style="color:var(--faint);font-size:.82rem;margin-top:14px"></p>
+
+      <article class="card draft-panel" id="draftPanel" aria-live="polite">
+        <h3 id="draftTitle" style="margin-bottom:6px">Pitch draft</h3>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:14px">Generated from the evidence above. Edit it, copy it, send it yourself — Audience Lens never sends DMs for you.</p>
+        <textarea id="draftText" aria-label="Pitch draft text"></textarea>
+        <div class="draft-actions">
+          <button class="btn btn-primary btn-small" id="copyDraft" type="button">Copy draft</button>
+          <button class="btn btn-ghost btn-small" id="closeDraft" type="button">Close</button>
+          <span class="note">Approval-first: nothing leaves this page until you paste it.</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section id="connect" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Connect</span>
+        <h2>Your socials. Your agent. Your data.</h2>
+        <p>Audience Lens does not pretend to scan platforms alone. You connect your accounts, then plug in the AI agent you already trust via MCP — it does the reading, we do the segmenting and ranking.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <h3 style="font-size:1.2rem">Connect socials</h3>
+            <span class="connect-count" id="connectCount">3 of 6 connected · demo</span>
+          </div>
+          <p style="color:var(--muted);font-size:.93rem;margin:8px 0 8px">Demo toggles — in the live product each opens that platform’s official sign-in. Read-only engagement data.</p>
+          <div id="socialList"></div>
+        </article>
+
+        <article class="card">
+          <h3 style="font-size:1.2rem;margin-bottom:8px">Connect your AI agent</h3>
+          <p style="color:var(--muted);font-size:.93rem;margin-bottom:18px">Generate an MCP config for the agent you already use. It reads engagement, segments people and drafts pitches — sending stays with you.</p>
+
+          <label class="field"><span>Agent</span>
+            <select id="agentSelect">
+              <option>Claude</option>
+              <option>ChatGPT</option>
+              <option>Cursor</option>
+              <option>Custom MCP client</option>
+            </select>
+          </label>
+          <label class="field"><span>Workspace name</span>
+            <input type="text" id="workspaceName" value="my-audience" autocomplete="off">
+          </label>
+
+          <span style="font-weight:700;font-size:.9rem">Agent permissions</span>
+          <div class="scope-row" id="scopeRow">
+            <button type="button" class="scope" data-scope="read_engagement" aria-pressed="true">Read engagement</button>
+            <button type="button" class="scope" data-scope="segment_audience" aria-pressed="true">Segment audience</button>
+            <button type="button" class="scope" data-scope="draft_pitches" aria-pressed="true">Draft pitches</button>
+            <button type="button" class="scope locked" data-scope="send_messages" aria-pressed="false" disabled title="Always off">Send messages · always off</button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button class="btn btn-primary" id="genConfig" type="button">Generate MCP config</button>
+            <button class="btn btn-ghost" id="copyConfig" type="button">Copy config</button>
+          </div>
+          <pre class="config" id="configOut" aria-label="Generated MCP configuration">Press “Generate MCP config” and your agent setup appears here.</pre>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSV IMPORT -->
+  <section id="import" style="padding-top:8px">
+    <div class="wrap">
+      <div class="grid-2">
+        <article class="card">
+          <span class="kicker">No connection yet?</span>
+          <h3 style="font-size:1.35rem;margin-bottom:10px">Import a CSV, parsed on your device</h3>
+          <p style="color:var(--muted);margin-bottom:18px">Export connections or engagers from any platform and drop the file here. Columns: <span class="mono" style="color:var(--text)">name, role, platform, signal</span>. Parsing happens locally in your browser — the file never uploads.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+            <label class="btn btn-primary" for="csvFile" style="min-height:48px">Choose CSV file</label>
+            <input type="file" id="csvFile" accept=".csv,text/csv" hidden>
+            <button class="btn btn-ghost" id="loadSample" type="button">Load sample CSV</button>
+          </div>
+          <label class="field" style="margin-bottom:0"><span>Or paste CSV rows</span>
+            <textarea class="paste" id="csvPaste" placeholder="name,role,platform,signal&#10;Ada Lovelace,Founder at Analytical AI,LinkedIn,Commented on your agent post"></textarea>
+          </label>
+          <button class="btn btn-ghost btn-small" id="parsePaste" type="button" style="margin-top:12px">Parse pasted CSV</button>
+        </article>
+
+        <article class="card">
+          <h3 style="font-size:1.2rem;margin-bottom:6px">Imported people</h3>
+          <p style="color:var(--muted);font-size:.93rem" id="importSummary">Nothing imported yet. Try the sample to see instant segmentation by role keywords.</p>
+          <div class="import-results" id="importResults"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANNER -->
+  <section id="planner" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Content planner</span>
+        <h2>Plan for the people you just found.</h2>
+        <p>Each idea targets a segment, so content stops being guesswork. Tap a status to move Draft → Ready → Approved. Nothing posts without your approval.</p>
+      </div>
+      <article class="card">
+        <form class="plan-form" id="planForm">
+          <input type="text" id="planTitle" placeholder="Idea: “I scanned 300 new connections — here’s who showed up”" aria-label="Content idea" required>
+          <select id="planPlatform" aria-label="Platform">
+            <option>LinkedIn</option><option>Instagram</option><option>X</option>
+            <option>TikTok</option><option>Threads</option><option>YouTube</option>
+          </select>
+          <select id="planSegment" aria-label="Target segment">
+            <option>AI founders</option><option>Creator-program leads</option>
+            <option>Fintech marketers</option><option>Creators / peers</option>
+          </select>
+          <button class="btn btn-primary" type="submit">Add idea</button>
+        </form>
+        <div class="plan-list" id="planList"></div>
+        <p style="color:var(--faint);font-size:.86rem;margin-top:16px">Demo planner — ideas are kept in this tab for the session. <span id="planCount"></span></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATION -->
+  <section id="compare" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Why not a scheduler?</span>
+        <h2>Schedulers manage posts. We manage people.</h2>
+        <p>Tools like RobinReach and Sosial are built to plan and publish content. Audience Lens starts where they stop: who engaged, what they do, and who is worth your next message.</p>
+      </div>
+      <div class="compare" role="table" aria-label="Audience Lens compared with social schedulers">
+        <div class="compare-row head" role="row"><div role="columnheader">Capability</div><div role="columnheader">Audience Lens</div><div role="columnheader">Schedulers</div></div>
+        <div class="compare-row" role="row"><div>Schedule &amp; publish posts</div><div class="us">Planner + approval queue</div><div class="them"><span class="yes">✓</span> Core feature</div></div>
+        <div class="compare-row" role="row"><div>Who engaged, person by person</div><div class="us"><span class="yes">✓</span> Every engager, named</div><div class="them"><span class="no">✕</span> Aggregate counts</div></div>
+        <div class="compare-row" role="row"><div>Segment by niche, role &amp; intent</div><div class="us"><span class="yes">✓</span> Founders, leads, buyers</div><div class="them"><span class="no">✕</span> Not their job</div></div>
+        <div class="compare-row" role="row"><div>“Pitch these 10” ranked list</div><div class="us"><span class="yes">✓</span> Evidence-backed scores</div><div class="them"><span class="no">✕</span> You guess</div></div>
+        <div class="compare-row" role="row"><div>Bring your own AI agent (MCP)</div><div class="us"><span class="yes">✓</span> Your agent, your keys</div><div class="them"><span class="no">✕</span> Locked-in AI add-ons</div></div>
+        <div class="compare-row" role="row"><div>Auto-DMs &amp; auto-posting</div><div class="us"><span class="no">✕</span> Never. You approve, you send</div><div class="them">Often the selling point</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUARDRAILS -->
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="guard-grid">
+        <article class="card guard">
+          <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>No auto-DMs. No surprise posts.</h3>
+          <p>Your agent can read, segment and draft. Sending a message or publishing content always needs your explicit approval — that permission does not exist in the config.</p>
+        </article>
+        <article class="card guard">
+          <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Privacy by design</h3>
+          <p>Read-only platform access, CSVs parsed locally in your browser, and your own agent holds the keys. Disconnect any platform or revoke the agent token at any time.</p>
+        </article>
+        <article class="card guard">
+          <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5M11 8.5v5"/></svg></div>
+          <h3>Scores you can audit</h3>
+          <p>Every ranking shows its evidence — the comment, save or hiring signal behind the number. If the evidence is weak, the score says so.</p>
+        </article>
+      </div>
+
+      <div class="cta-band" style="margin-top:56px">
+        <h2>Your next client already<br>engaged with your content.</h2>
+        <p>Connect your socials, plug in your agent, and get tomorrow’s brief: who showed up, what they do, and the 10 people worth pitching first.</p>
+        <a class="btn btn-primary" href="#connect" style="padding:15px 28px;font-size:1rem">Connect your agent</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span><b style="color:var(--muted)">Audience Lens</b> · Know who engaged. Know who to pitch.</span>
+    <span>Demo MVP — all people, counts and scores on this page are labelled demo data.</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl=document.getElementById("toast"),toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove("on");},3200);
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function initials(name){return name.split(/\s+/).map(function(w){return w[0]||"";}).slice(0,2).join("").toUpperCase();}
+
+  /* ---------- Segments ---------- */
+  var segments=[
+    {name:"AI founders",count:486,share:38,delta:"+24% this week",color:"linear-gradient(90deg,#8b5cf6,#a78bfa)",desc:"Building agents, dev tools and AI products. They engage with workflow and launch content.",signal:"Top signal: <b>“how did you distribute this?”</b> in replies"},
+    {name:"Creator-program leads",count:214,share:17,delta:"+38% this week",color:"linear-gradient(90deg,#ff7a1a,#ffb020)",desc:"Partnership and influencer managers at platforms running creator programs with real budgets.",signal:"Top signal: <b>saves + follows</b> after UGC tutorials"},
+    {name:"Fintech marketers",count:168,share:13,delta:"+9% this week",color:"linear-gradient(90deg,#0e7490,#22d3ee)",desc:"Growth and content leads at payments, remittance and neobank brands. Fewer, but senior.",signal:"Top signal: <b>profile views</b> after money threads"},
+    {name:"Creators / peers",count:416,share:32,delta:"+12% this week",color:"linear-gradient(90deg,#be185d,#f472b6)",desc:"Fellow creators who comment weekly, duet tutorials and amplify launches. Your distribution layer.",signal:"Top signal: <b>repeat comments</b> across 3+ posts"}
+  ];
+  var segGrid=document.getElementById("segmentGrid");
+  segGrid.innerHTML=segments.map(function(s){
+    return '<article class="card seg-card"><h3>'+esc(s.name)+'</h3>'+
+      '<div class="count">'+s.count.toLocaleString()+' <small>people</small></div>'+
+      '<div class="bar" aria-hidden="true"><i data-w="'+s.share+'" style="background:'+s.color+'"></i></div>'+
+      '<div class="seg-meta"><span>'+s.share+'% of engagers</span><span class="up">▲ '+esc(s.delta)+'</span></div>'+
+      '<p>'+esc(s.desc)+'</p><p class="signal">'+s.signal+'</p></article>';
+  }).join("");
+  requestAnimationFrame(function(){
+    setTimeout(function(){
+      segGrid.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
+    },150);
+  });
+
+  /* ---------- Pitch list ---------- */
+  var people=[
+    {name:"Maya Chen",role:"Founder, Loopwork AI",platform:"LinkedIn",segment:"AI founders",score:94,color:"#7c3aed",evidence:"Commented on your launch-film post; her team posted a creator-lead opening 2 days ago."},
+    {name:"Jonas Berg",role:"Creator Partnerships Lead, Framecast",platform:"X",segment:"Creator-program leads",score:91,color:"#ea580c",evidence:"Liked 3 of your launch films this month and follows 2 creators you have worked with."},
+    {name:"Priya Nair",role:"Head of Growth, Paynest",platform:"LinkedIn",segment:"Fintech marketers",score:89,color:"#0e7490",evidence:"Connected after your remittance thread and viewed your profile twice in 48 hours."},
+    {name:"Daniel Okafor",role:"Co-founder, Agentbase",platform:"X",segment:"AI founders",score:88,color:"#6d28d9",evidence:"Reposted your agent workflow and asked about pricing in the replies."},
+    {name:"Sofia Marino",role:"Influencer Manager, Clipwave",platform:"Instagram",segment:"Creator-program leads",score:86,color:"#c2410c",evidence:"Saved your UGC tutorial reel and followed you the same day."},
+    {name:"Tom Alvarez",role:"CMO, Ledgerly",platform:"LinkedIn",segment:"Fintech marketers",score:84,color:"#155e75",evidence:"Engaged with 2 fintech posts; Ledgerly announced a creator budget this quarter."},
+    {name:"Aisha Bello",role:"AI filmmaker · 240k followers",platform:"TikTok",segment:"Creators / peers",score:82,color:"#be185d",evidence:"Duetted your tutorial and comments on nearly every post. Warm intro potential."},
+    {name:"Leo Park",role:"Founder, Promptdesk",platform:"Threads",segment:"AI founders",score:81,color:"#5b21b6",evidence:"Replied asking how you got distribution for your last launch."},
+    {name:"Hannah Cole",role:"Partnerships Manager, Streamkit",platform:"YouTube",segment:"Creator-program leads",score:79,color:"#9a3412",evidence:"Commented on 2 product reviews; Streamkit runs a paid creator program."},
+    {name:"Marco Ruiz",role:"Fintech creator · 180k followers",platform:"Instagram",segment:"Creators / peers",score:77,color:"#9d174d",evidence:"Shared your post to his story and tagged you in a money-tools roundup."}
+  ];
+  var filters=["All"].concat(segments.map(function(s){return s.name;}));
+  var activeFilter="All";
+  var filterBox=document.getElementById("pitchFilters");
+  var listBox=document.getElementById("pitchList");
+  var countBox=document.getElementById("pitchCount");
+
+  function renderFilters(){
+    filterBox.innerHTML=filters.map(function(f){
+      return '<button type="button" class="chip" data-filter="'+esc(f)+'" aria-pressed="'+(f===activeFilter)+'">'+esc(f)+'</button>';
+    }).join("");
+    filterBox.querySelectorAll(".chip").forEach(function(chip){
+      chip.addEventListener("click",function(){activeFilter=chip.getAttribute("data-filter");renderFilters();renderPitch();});
+    });
+  }
+  function renderPitch(){
+    var rows=people.filter(function(p){return activeFilter==="All"||p.segment===activeFilter;});
+    if(!rows.length){listBox.innerHTML='<div class="empty">No one in this segment today. Run a scan to refresh.</div>';}
+    else{
+      listBox.innerHTML=rows.map(function(p){
+        var idx=people.indexOf(p);
+        return '<article class="pitch">'+
+          '<span class="avatar" style="background:'+p.color+'" aria-hidden="true">'+initials(p.name)+'</span>'+
+          '<div class="who"><b>'+esc(p.name)+'</b><span>'+esc(p.role)+'</span>'+
+            '<div class="tags"><span class="tag">'+esc(p.segment)+'</span><span class="tag platform">'+esc(p.platform)+'</span></div></div>'+
+          '<p class="evidence">'+esc(p.evidence)+'</p>'+
+          '<div class="score-box"><b>'+p.score+'</b><span>Pitch score</span><div class="score-bar"><i style="width:'+p.score+'%"></i></div></div>'+
+          '<button type="button" class="btn btn-ghost btn-small draft-btn" data-draft="'+idx+'">Draft pitch</button>'+
+        '</article>';
+      }).join("");
+      listBox.querySelectorAll("[data-draft]").forEach(function(btn){
+        btn.addEventListener("click",function(){openDraft(people[Number(btn.getAttribute("data-draft"))]);});
+      });
+    }
+    countBox.textContent="Showing "+rows.length+" of "+people.length+" demo people · ranked by evidence-backed score";
+  }
+  renderFilters();renderPitch();
+
+  /* ---------- Draft panel ---------- */
+  var draftPanel=document.getElementById("draftPanel");
+  var draftText=document.getElementById("draftText");
+  function openDraft(p){
+    var first=p.name.split(" ")[0];
+    document.getElementById("draftTitle").textContent="Pitch draft — "+p.name+" ("+p.platform+")";
+    draftText.value="Hi "+first+",\n\nSaw you engaged with my recent post — "+p.evidence.charAt(0).toLowerCase()+p.evidence.slice(1)+"\n\nI help teams like yours turn launches into content people actually understand: short films, UGC and distribution that reaches buyers, not just followers.\n\nOpen to a quick look at 2–3 examples relevant to "+p.role.split(", ").pop()+"? Happy to share proof and rates.\n\n— Sent by you, after your approval";
+    draftPanel.classList.add("on");
+    document.getElementById("closeDraft").focus();
+  }
+  document.getElementById("closeDraft").addEventListener("click",function(){draftPanel.classList.remove("on");});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")draftPanel.classList.remove("on");});
+  function copyText(text,msg){
+    function done(){toast(msg);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){toast("Copy failed — select the text manually.");}
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById("copyDraft").addEventListener("click",function(){copyText(draftText.value,"Draft copied — paste it where you send.");});
+
+  /* ---------- Run scan simulation ---------- */
+  var scanning=false;
+  document.getElementById("runScan").addEventListener("click",function(){
+    if(scanning)return;scanning=true;
+    var btn=this,bar=document.getElementById("scanBar"),fill=document.getElementById("scanFill"),status=document.getElementById("scanStatus");
+    var steps=[
+      [12,"Scanning LinkedIn connections…"],
+      [34,"Scanning Instagram engagers…"],
+      [55,"Scanning X replies & reposts…"],
+      [74,"Segmenting by niche and role…"],
+      [90,"Scoring pitch evidence…"],
+      [100,"Brief updated"]
+    ];
+    bar.classList.add("on");btn.disabled=true;btn.textContent="Scanning…";
+    steps.forEach(function(step,i){
+      setTimeout(function(){
+        fill.style.width=step[0]+"%";bar.setAttribute("aria-valuenow",step[0]);
+        status.textContent=step[1];
+        if(step[0]===100){
+          var now=new Date();
+          var hh=String(now.getHours()).padStart(2,"0"),mm=String(now.getMinutes()).padStart(2,"0");
+          status.textContent="Last scan · today "+hh+":"+mm+" · 6 platforms · demo";
+          document.getElementById("kpiEngaged").textContent="1,297";
+          btn.disabled=false;btn.textContent="Run scan";scanning=false;
+          toast("Scan complete — 13 new engagers, brief refreshed (demo).");
+          setTimeout(function(){bar.classList.remove("on");fill.style.width="0";},900);
+        }
+      },520*(i+1));
+    });
+  });
+
+  /* ---------- Connect socials ---------- */
+  var socials=[
+    {name:"LinkedIn",mark:"in",color:"#0a66c2",desc:"Connections, profile views, post engagers",on:true},
+    {name:"Instagram",mark:"◎",color:"linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)",desc:"Likes, saves, story replies, new followers",on:true},
+    {name:"X",mark:"𝕏",color:"#111827",desc:"Replies, reposts, quote posts, followers",on:true},
+    {name:"TikTok",mark:"♪",color:"#161823",desc:"Video likes, comments, profile visits",on:false},
+    {name:"Threads",mark:"@",color:"#1f2937",desc:"Replies, likes, new followers",on:false},
+    {name:"YouTube",mark:"▶",color:"#dc2626",desc:"Comments, subscribers, community posts",on:false}
+  ];
+  var socialList=document.getElementById("socialList");
+  function renderSocials(){
+    socialList.innerHTML=socials.map(function(s,i){
+      return '<div class="social-row"><span class="social-ico" style="background:'+s.color+'" aria-hidden="true">'+s.mark+'</span>'+
+        '<div class="grow"><b>'+esc(s.name)+'</b><span>'+esc(s.desc)+'</span></div>'+
+        '<button type="button" class="switch" role="switch" aria-checked="'+s.on+'" aria-label="Connect '+esc(s.name)+' (demo)" data-social="'+i+'"></button></div>';
+    }).join("");
+    socialList.querySelectorAll("[data-social]").forEach(function(sw){
+      sw.addEventListener("click",function(){
+        var s=socials[Number(sw.getAttribute("data-social"))];
+        s.on=!s.on;renderSocials();
+        toast(s.on?s.name+" connected (demo) — read-only engagement.":s.name+" disconnected (demo).");
+      });
+    });
+    var n=socials.filter(function(s){return s.on;}).length;
+    document.getElementById("connectCount").textContent=n+" of 6 connected · demo";
+  }
+  renderSocials();
+
+  /* ---------- MCP config ---------- */
+  document.querySelectorAll("#scopeRow .scope:not(.locked)").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      btn.setAttribute("aria-pressed",btn.getAttribute("aria-pressed")!=="true"?"true":"false");
+    });
+  });
+  var configText="";
+  function buildConfig(){
+    var agent=document.getElementById("agentSelect").value;
+    var ws=(document.getElementById("workspaceName").value||"my-audience").trim().toLowerCase().replace(/[^a-z0-9-]+/g,"-")||"my-audience";
+    var scopes=[];
+    document.querySelectorAll("#scopeRow .scope[aria-pressed='true']").forEach(function(b){scopes.push(b.getAttribute("data-scope"));});
+    var platforms=socials.filter(function(s){return s.on;}).map(function(s){return s.name.toLowerCase();});
+    var cfg={mcpServers:{"audience-lens":{
+      url:"https://mcp.audiencelens.example/sse",
+      headers:{Authorization:"Bearer YOUR_AUDIENCE_LENS_TOKEN"},
+      env:{AUDIENCE_LENS_WORKSPACE:ws,AUDIENCE_LENS_AGENT:agent},
+      scopes:scopes,
+      platforms:platforms,
+      guardrails:{auto_dm:false,auto_post:false,require_approval:true}
+    }}};
+    configText=JSON.stringify(cfg,null,2);
+    document.getElementById("configOut").textContent=configText;
+    return configText;
+  }
+  document.getElementById("genConfig").addEventListener("click",function(){
+    buildConfig();toast("MCP config generated — replace the token placeholder with yours.");
+  });
+  document.getElementById("copyConfig").addEventListener("click",function(){
+    copyText(configText||buildConfig(),"MCP config copied.");
+  });
+
+  /* ---------- CSV import (local only) ---------- */
+  function classify(role,signal){
+    var t=(role+" "+signal).toLowerCase();
+    if(/partner|influencer|creator program|creator-program|ambassador/.test(t))return"Creator-program leads";
+    if(/fintech|payment|remittance|neobank|bank|ledger|pay/.test(t))return"Fintech marketers";
+    if(/founder|co-founder|ceo|building|ai|agent|startup/.test(t))return"AI founders";
+    if(/creator|filmmaker|influencer|followers|content/.test(t))return"Creators / peers";
+    return"Unsegmented";
+  }
+  function parseCSV(text){
+    var lines=text.trim().split(/\r?\n/).filter(function(l){return l.trim();});
+    if(!lines.length)return[];
+    function splitLine(line){
+      var out=[],cur="",q=false;
+      for(var i=0;i<line.length;i++){
+        var c=line[i];
+        if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++;}else q=!q;}
+        else if(c===","&&!q){out.push(cur.trim());cur="";}
+        else cur+=c;
+      }
+      out.push(cur.trim());return out;
+    }
+    var head=splitLine(lines[0]).map(function(h){return h.toLowerCase();});
+    var hasHead=head.indexOf("name")>-1;
+    var rows=hasHead?lines.slice(1):lines;
+    return rows.map(function(line){
+      var c=splitLine(line);
+      function col(key,fallback){var i=head.indexOf(key);return hasHead&&i>-1?(c[i]||""):(c[fallback]||"");}
+      var name=col("name",0),role=col("role",1),platform=col("platform",2),signal=col("signal",3);
+      return{name:name,role:role,platform:platform||"—",signal:signal,segment:classify(role,signal)};
+    }).filter(function(r){return r.name;});
+  }
+  function renderImport(rows,source){
+    var box=document.getElementById("importResults");
+    var summary=document.getElementById("importSummary");
+    if(!rows.length){summary.textContent="No rows found. Check the CSV has name, role, platform, signal columns.";box.innerHTML="";return;}
+    var counts={};
+    rows.forEach(function(r){counts[r.segment]=(counts[r.segment]||0)+1;});
+    summary.textContent=rows.length+" people imported from "+source+" · parsed locally · "+
+      Object.keys(counts).map(function(k){return counts[k]+" "+k;}).join(" · ");
+    box.innerHTML=rows.slice(0,12).map(function(r){
+      return '<div class="import-row"><b>'+esc(r.name)+'</b><span>'+esc(r.role)+'</span>'+
+        '<span class="tag platform">'+esc(r.platform)+'</span><span class="tag">'+esc(r.segment)+'</span>'+
+        (r.signal?'<span>“'+esc(r.signal)+'”</span>':"")+'</div>';
+    }).join("")+(rows.length>12?'<p style="color:var(--faint);font-size:.86rem">+ '+(rows.length-12)+' more rows segmented.</p>':"");
+    toast(rows.length+" people imported and segmented locally.");
+  }
+  var sampleCSV="name,role,platform,signal\n"+
+    "Adaeze Obi,Founder at Voiceflow Labs,LinkedIn,Commented on your agent launch post\n"+
+    "Ben Carter,Creator Partnerships Manager at Streamline,X,Liked 2 UGC tutorials\n"+
+    "Chiamaka Eze,Head of Growth at Kuda-style fintech,LinkedIn,Connected after remittance thread\n"+
+    "Diego Ramos,AI filmmaker 310k followers,TikTok,Duetted your tutorial\n"+
+    "Elena Petrova,Co-founder at PromptOps,Threads,Asked about distribution in replies\n"+
+    "Fatima Noor,Influencer Lead at Cliphouse,Instagram,Saved your reel and followed";
+  document.getElementById("loadSample").addEventListener("click",function(){
+    document.getElementById("csvPaste").value=sampleCSV;
+    renderImport(parseCSV(sampleCSV),"sample CSV");
+  });
+  document.getElementById("parsePaste").addEventListener("click",function(){
+    renderImport(parseCSV(document.getElementById("csvPaste").value),"pasted CSV");
+  });
+  document.getElementById("csvFile").addEventListener("change",function(){
+    var file=this.files&&this.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){renderImport(parseCSV(String(reader.result||"")),file.name);};
+    reader.onerror=function(){toast("Could not read that file.");};
+    reader.readAsText(file);
+  });
+
+  /* ---------- Planner (in-session demo) ---------- */
+  var plans=[
+    {title:"“I scanned 312 new connections — here’s who actually showed up”",platform:"LinkedIn",segment:"AI founders",status:"Ready"},
+    {title:"UGC tutorial part 2: the hook that pulled in partnership leads",platform:"Instagram",segment:"Creator-program leads",status:"Draft"},
+    {title:"What fintech heads of growth told me about creator budgets",platform:"X",segment:"Fintech marketers",status:"Approved"}
+  ];
+  var planList=document.getElementById("planList");
+  function renderPlans(){
+    if(!plans.length){
+      planList.innerHTML='<div class="empty">No ideas yet. Add your first one above.</div>';
+    }else{
+      planList.innerHTML=plans.map(function(p,i){
+        return '<div class="plan-item"><div class="grow"><b>'+esc(p.title)+'</b>'+
+          '<span>'+esc(p.platform)+' · for '+esc(p.segment)+'</span></div>'+
+          '<button type="button" class="status-btn '+p.status.toLowerCase()+'" data-status="'+i+'" aria-label="Status '+esc(p.status)+', tap to advance">'+esc(p.status)+'</button>'+
+          '<button type="button" class="remove-btn" data-remove="'+i+'" aria-label="Remove idea">✕</button></div>';
+      }).join("");
+      planList.querySelectorAll("[data-status]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var p=plans[Number(btn.getAttribute("data-status"))];
+          p.status=p.status==="Draft"?"Ready":(p.status==="Ready"?"Approved":"Draft");
+          renderPlans();
+          if(p.status==="Approved")toast("Approved — ready for you to post. Nothing auto-posts.");
+        });
+      });
+      planList.querySelectorAll("[data-remove]").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var removed=plans.splice(Number(btn.getAttribute("data-remove")),1)[0];
+          renderPlans();toast("Removed: "+removed.title.slice(0,48));
+        });
+      });
+    }
+    document.getElementById("planCount").textContent=plans.length+" idea"+(plans.length===1?"":"s")+" in the planner.";
+  }
+  renderPlans();
+  document.getElementById("planForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var title=document.getElementById("planTitle").value.trim();
+    if(!title)return;
+    plans.unshift({
+      title:title,
+      platform:document.getElementById("planPlatform").value,
+      segment:document.getElementById("planSegment").value,
+      status:"Draft"
+    });
+    document.getElementById("planTitle").value="";
+    renderPlans();toast("Idea added to the planner.");
+  });
+})();
+</script>
+</body>
+</html>
